@@ -1,13 +1,38 @@
-Szentírás időzített igevers
+# Szentírás – időzített igevers
 
-Node.js/Express szolgáltatás, amely ciklikusan jelenít meg igeverseket a Szentírás.eu REST API segítségével.
+Node.js/Express szolgáltatás, amely ciklikusan ad vissza igeverseket a Szentírás.eu REST API-ból.
 
-Követelmények: Node.js 18+, express, cors, axios és Szentírás.eu API-kulcs.
+## Funkciók
 
-Futtatás:
+- `GET /verse` a következő elem JSON-válaszát adja.
+- A kliensoldali időzítést az `index_2.0.html` vezérli.
+- A ciklus aktuális indexét a `log.json` tárolja.
+
+## Követelmények
+
+Node.js, npm, valamint Szentírás.eu API-kulcs.
+
+## Telepítés és futtatás
+
+```bash
+npm install express cors axios
 export SZENTIRAS_API_KEY="..."
 node app.js
+```
 
-A PORT változóval állítható a port. A hivatkozások a data.json, az index a log.json fájlban található. A GET /verse JSON választ ad, az időzítés az index_2.0.html fájlban van. Ellenőrzés: node --check app.js.
+A port a `PORT` változóval állítható. A program az API-kulcsot `X-API-Key` fejlécben küldi.
+
+## Fájlok
+
+- `data.json` – igevers-hivatkozások
+- `log.json` – utolsó index
+- `index_2.0.html` – megjelenítés és időzítés
+- `app.js` – HTTP-szolgáltatás
+
+## Ellenőrzés
+
+```bash
+node --check app.js
+```
 
 A bibliai szöveget a Szentírás.eu szolgáltatja.
